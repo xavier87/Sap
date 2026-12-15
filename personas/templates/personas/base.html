@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %} SAP {% endblock %}</title>
+</head>
+<body>
+    <div>
+        <p><a href="/">SAP</a> · <a href="/persona/nueva/">Registrar persona</a></p>
+    </div>
+
+    {% block contenido %} {% endblock %}
+    <div>
+        <address>Administrador del sistema: <a href="mailto:admin@ejemplo.com">admin@ejemplo.com</a></address>
+        <p>&copy; 2026 SAP</p>
+    </div>
+</body>
+</html>

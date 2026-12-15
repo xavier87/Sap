@@ -1,0 +1,27 @@
+{% extends "personas/base.html" %}
+
+{% block titulo %} SAP . Detalle {% endblock %}
+
+{% block contenido %}
+    <h1>Datos de la persona</h1>
+    <dl>
+        <dt>Nombre</dt>
+        <dd>{{persona1.nombre}} {{persona1.apellido}}</dd>
+        <dt>Cédula</dt>
+        <dd>{{persona1.cedula}}</dd>
+        <dt>Correo</dt>
+        <dd>{{persona1.email}}</dd>
+        <dt>Tipo</dt>
+        <dd>{{persona1.tipo}}</dd>
+        <dt>Domicilio</dt>
+        <dd>
+            <ul>
+                <li>{{persona1.domicilio.calle}}</li>
+                <li>{{persona1.domicilio.no_calle}}</li>
+                <li>{{persona1.domicilio.pais}}</li>
+            </ul>
+        </dd>
+    </dl>
+    <p><a href="/">Volver al inicio</a></p>
+
+{% endblock %}

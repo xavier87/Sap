@@ -1,0 +1,42 @@
+{% extends "personas/base.html" %}
+
+{% block titulo %} SAP . Inicio {% endblock %}
+
+{% block contenido %}
+    <h1>Personas registradas</h1>
+
+<p> {{todas_personas}}</p>
+
+    <p>Hay {{todas_personas|length}} personas registradas</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Apellido</th>
+                <th scope="col">Cédula</th>
+                <th scope="col">Correo</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for datos in todas_personas %} <!-- Esto es un comentario -->
+
+            {% comment %}
+            Esto tambien es un comentario
+            {% endcomment %}
+
+            <tr>
+                <td>{{datos.nombre}}</td>
+                <td>{{datos.apellido}}</td>
+                <td>{{datos.cedula}}</td>
+                <td>{{datos.email}}</td>
+                <td><a href="/persona/">Ver</a></td>
+            </tr>
+           
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% endblock %}
+
