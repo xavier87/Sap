@@ -1,5 +1,8 @@
-from django.shortcuts import render
+
+from django.shortcuts import get_object_or_404, redirect, render
 from django.http import HttpResponse
+
+from personas.forms import PersonaForm
 from .models import Persona
 
 # Create your views here.
@@ -10,23 +13,44 @@ def inicio(request):
 def inicio2(request,comoudquiera):
     return HttpResponse(F'Hola {comoudquiera}')
 
-def detalle(request):
-    persona = {
-        "nombre": "Xavier",
-        "apellido":"Perez",
-        "cedula": "0912345675",
-        "email": "aperez@dw.com",
-        "tipo": "Estudiante",
-        "domicilio":{"calle":"Av. 9 de Octubre",
-                     "no_calle": 100,
-                     "pais": "Ecuador"
-                    }
-
-    }
+def detalle(request,id):
+    #persona = Persona.objects.get(pk=id)
+    persona = get_object_or_404(Persona,pk=id)
     return render(request,"personas/detalle.html",{"persona1":persona})
 
+#PersonaForm = modelform_factory (Persona,exclude=['tipo'])
+
 def registrar(request):
-    return render(request,"personas/nueva.html")
+    if request.method == "POST":
+        form = PersonaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('inicio')
+
+    else: #fase 1 pedir formulario vacio
+        form = PersonaForm()
+    return render(request,"personas/formulario.html",{'form':form,'titulo':"Registrar persona"})
+    
+    
+def editar(request,id):
+    persona = get_object_or_404(Persona,pk=id)
+    if request.method == "POST":
+        form = PersonaForm(request.POST,instance=persona)
+        if form.is_valid():
+            form.save()
+            return redirect('detalle',id=persona.id)
+
+    else: # if request.method == "GET"
+        form = PersonaForm(instance=persona)
+    return render(request,"personas/formulario.html",{'form':form,'titulo':'Editar persona'})
+
+
+def eliminar(request,id):
+    persona = get_object_or_404(Persona,pk=id)
+    if request.method == "POST":
+        persona.delete()
+        return redirect('inicio')
+    return render(request,"personas/eliminar.html",{'persona':persona,'titulo':'Eliminar persona'})
 
 
 

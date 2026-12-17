@@ -12,16 +12,20 @@
         <dt>Correo</dt>
         <dd>{{persona1.email}}</dd>
         <dt>Tipo</dt>
-        <dd>{{persona1.tipo}}</dd>
+        <dd>{{persona1.get_tipo_display}}</dd>
         <dt>Domicilio</dt>
         <dd>
+            {% if persona1.domicilio %}
             <ul>
                 <li>{{persona1.domicilio.calle}}</li>
                 <li>{{persona1.domicilio.no_calle}}</li>
                 <li>{{persona1.domicilio.pais}}</li>
             </ul>
+            {% else %}
+            Sin domicilio registrado
+            {% endif %}
         </dd>
     </dl>
-    <p><a href="/">Volver al inicio</a></p>
+    <p><a href="{% url 'inicio' %}">Volver al inicio</a></p>
 
 {% endblock %}

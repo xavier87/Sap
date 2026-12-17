@@ -7,7 +7,7 @@
 </head>
 <body>
     <div>
-        <p><a href="/">SAP</a> · <a href="/persona/nueva/">Registrar persona</a></p>
+        <p><a href="{% url 'inicio' %}">SAP</a> · <a href="{% url 'nuevo' %}">Registrar persona</a></p>
     </div>
 
     {% block contenido %} {% endblock %}

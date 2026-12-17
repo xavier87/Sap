@@ -20,9 +20,10 @@ from personas import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('Saludo/',views.inicio),
+    path('',views.inicio,name='inicio'),
     path('Saludoconnombre/<str:comoudquiera>/',views.inicio2),
-    path('detalle/',views.detalle),
-    path('registro/',views.registrar)
-
+    path('detalle/<int:id>/',views.detalle,name='detalle'),
+    path('registro/',views.registrar,name='nuevo'),
+    path('editar/<int:id>/',views.editar,name='editar'),
+    path('eliminar/<int:id>/',views.eliminar,name='eliminar')
 ]

@@ -17,6 +17,8 @@
                 <th scope="col">Cédula</th>
                 <th scope="col">Correo</th>
                 <th scope="col"></th>
+                <th scope="col"></th>
+                <th scope="col"></th>
             </tr>
         </thead>
         <tbody>
@@ -31,7 +33,9 @@
                 <td>{{datos.apellido}}</td>
                 <td>{{datos.cedula}}</td>
                 <td>{{datos.email}}</td>
-                <td><a href="/persona/">Ver</a></td>
+                <td><a href="{% url 'detalle' datos.id %}">Ver Detalle</a></td>
+                <td><a href="{% url 'editar' datos.id %}">Editar</a></td>
+                <td><a href="{% url 'eliminar' datos.id %}">Eliminar</a></td>
             </tr>
            
             {% endfor %}
